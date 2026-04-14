@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ANCI Construction Services</title>
+  <meta name="description" content="ANCI Construction Services - Design, visualize, and build with confidence.">
+  <style>
+    :root{
+      --bg:#0b0b0b;
+      --card:#141414;
+      --soft:#1d1d1d;
+      --text:#ffffff;
+      --muted:rgba(255,255,255,.72);
+      --line:rgba(255,255,255,.10);
+      --orange:#ff7a00;
+      --orange2:#ff9d3d;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(255,122,0,.18), transparent 28%),
+        radial-gradient(circle at bottom left, rgba(255,255,255,.06), transparent 24%),
+        var(--bg);
+      color:var(--text);
+    }
+    a{text-decoration:none;color:inherit}
+    .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;
+      min-height:48px;padding:0 20px;border-radius:16px;
+      font-weight:700;transition:.2s ease;border:1px solid transparent;
+      cursor:pointer
+    }
+    .btn-primary{background:linear-gradient(135deg,var(--orange),var(--orange2));color:#111}
+    .btn-primary:hover{transform:translateY(-1px) scale(1.01)}
+    .btn-secondary{border-color:rgba(255,122,0,.65);color:#ffb06b;background:transparent}
+    .btn-secondary:hover{background:rgba(255,122,0,.08)}
+    .nav{
+      position:sticky;top:0;z-index:10;
+      backdrop-filter: blur(8px);
+      background:rgba(11,11,11,.75);
+      border-bottom:1px solid var(--line);
+    }
+    .nav-inner{display:flex;justify-content:space-between;align-items:center;padding:14px 0}
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand img{height:46px;width:auto;display:block;background:#f0f0f0;border-radius:8px}
+    .brand-name{font-weight:800;letter-spacing:.08em;color:#ffb06b;font-size:12px}
+    .hero{padding:56px 0 36px}
+    .hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:28px;align-items:center}
+    .eyebrow{
+      display:inline-block;padding:8px 14px;border-radius:999px;
+      border:1px solid rgba(255,122,0,.28);color:#ffb06b;
+      font-size:12px;letter-spacing:.22em;text-transform:uppercase
+    }
+    h1{font-size:clamp(40px,7vw,74px);line-height:.96;margin:18px 0 16px}
+    .lead{font-size:clamp(17px,2.4vw,21px);line-height:1.75;color:var(--muted);max-width:720px}
+    .cta-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:24px}
+    .hero-card{
+      border:1px solid var(--line);background:linear-gradient(180deg,#181818,#0d0d0d);
+      border-radius:30px;padding:18px;box-shadow:0 30px 80px rgba(0,0,0,.35)
+    }
+    .hero-card-inner{
+      border:1px solid rgba(255,122,0,.18);
+      border-radius:24px;padding:24px;min-height:420px;
+      display:flex;flex-direction:column;justify-content:space-between;
+      background:
+       radial-gradient(circle at top right, rgba(255,122,0,.10), transparent 26%),
+       linear-gradient(160deg,#161616,#0e0e0e 50%,#191919)
+    }
+    .tag{display:inline-block;padding:8px 12px;border-radius:999px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;border:1px solid rgba(255,122,0,.35);color:#ffb06b}
+    .mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .mini-card,.stat{
+      border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.03);padding:16px
+    }
+    .stat strong{display:block;font-size:28px;color:#ffd0a1}
+    .section{padding:42px 0}
+    .section-head{display:flex;justify-content:space-between;gap:18px;align-items:end;margin-bottom:22px}
+    .section-head h2{font-size:clamp(28px,4vw,42px);margin:0}
+    .section-head p{max-width:680px;color:var(--muted);line-height:1.7}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+    .card{
+      border:1px solid var(--line);background:rgba(255,255,255,.03);
+      border-radius:26px;padding:22px;transition:.2s ease
+    }
+    .card:hover{transform:translateY(-3px);border-color:rgba(255,122,0,.45)}
+    .icon{font-size:34px;color:#ff9d3d;margin-bottom:12px}
+    .card h3{margin:0 0 10px;font-size:22px}
+    .card p{margin:0;color:var(--muted);line-height:1.75}
+    .process{background:rgba(255,255,255,.03);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+    .num{font-size:46px;font-weight:800;color:#ff9d3d;line-height:1}
+    .form-wrap{
+      border:1px solid rgba(255,122,0,.35);
+      border-radius:34px;padding:26px;
+      background:linear-gradient(160deg,#140d07,#0a0a0a 56%,#171717);
+    }
+    .form-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:start}
+    .field{width:100%;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:#0d0d0d;color:#fff;outline:none}
+    textarea.field{min-height:124px;resize:vertical}
+    .muted{color:var(--muted)}
+    footer{padding:28px 0 42px;color:rgba(255,255,255,.55)}
+    @media (max-width: 960px){
+      .hero-grid,.form-grid,.grid-3,.grid-4,.section-head{grid-template-columns:1fr;display:grid}
+      .section-head{align-items:start}
+      .mini-grid{grid-template-columns:1fr 1fr}
+    }
+    @media (max-width: 640px){
+      .brand img{height:38px}
+      .hero{padding-top:34px}
+      .hero-card-inner{min-height:auto}
+      .mini-grid{grid-template-columns:1fr}
+      .btn{width:100%}
+      .cta-row{display:grid;grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="wrap nav-inner">
+      <div class="brand">
+        <img src="anci-logo.webp" alt="ANCI Construction Services logo">
+      </div>
+      <a class="btn btn-secondary" id="topInquireBtn" href="#">Inquire</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Design + Build + Visualization</span>
+        <h1>High-End Design & Construction That Gets Built Right.</h1>
+        <p class="lead">
+          ANCI Construction Services delivers complete design and build solutions, combining planning,
+          visualization, and construction into one streamlined client experience.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" id="proposalBtn" href="#">Get Proposal</a>
+          <a class="btn btn-secondary" href="#services">View Services</a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="hero-card-inner">
+          <div>
+            <span class="tag">Premium Construction System</span>
+            <h2 style="font-size:34px;line-height:1.15;margin:14px 0 8px">Design. Visualize. Build.</h2>
+            <p class="muted" style="line-height:1.7">
+              Ideal for residential projects, mixed-use buildings, private developments, and clients who want a more professional process from concept to completion.
+            </p>
+          </div>
+
+          <div>
+            <div class="stat" style="margin-bottom:12px">
+              <strong>One Team</strong>
+              <span class="muted">Clearer coordination from design stage to execution.</span>
+            </div>
+            <div class="mini-grid">
+              <div class="mini-card">
+                <strong style="display:block;font-size:24px;color:#ffd0a1">High-End</strong>
+                <span class="muted">presentation quality</span>
+              </div>
+              <div class="mini-card">
+                <strong style="display:block;font-size:24px;color:#ffd0a1">Clear</strong>
+                <span class="muted">client workflow</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="section" id="services">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">What We Offer</div>
+          <h2>Services built for serious clients</h2>
+        </div>
+        <p>
+          This page is designed to position ANCI as a professional design-and-build company, not just a basic contractor. Premium look, simple flow, and direct inquiry action.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="icon">▣</div>
+          <h3>Design & Build</h3>
+          <p>Complete project delivery from concept development to actual construction with coordinated systems and proper supervision.</p>
+        </div>
+        <div class="card">
+          <div class="icon">◫</div>
+          <h3>Architectural Visualization</h3>
+          <p>High-end renders and presentation visuals that help clients understand and approve the project before construction begins.</p>
+        </div>
+        <div class="card">
+          <div class="icon">◌</div>
+          <h3>Project Management</h3>
+          <p>Structured workflow, site coordination, scheduling, and communication for smoother progress and stronger output quality.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section process">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">How It Works</div>
+          <h2>A cleaner process for better clients</h2>
+        </div>
+      </div>
+
+      <div class="grid-4">
+        <div class="card">
+          <div class="num">01</div>
+          <h3>Send Project Details</h3>
+          <p>Provide lot size, location, required spaces, and reference images or style direction.</p>
+        </div>
+        <div class="card">
+          <div class="num">02</div>
+          <h3>Receive Proposal</h3>
+          <p>We prepare scope, timeline, and recommended approach based on your project needs.</p>
+        </div>
+        <div class="card">
+          <div class="num">03</div>
+          <h3>Design + Planning</h3>
+          <p>Concept development, revisions, plans, and visualization are prepared for review.</p>
+        </div>
+        <div class="card">
+          <div class="num">04</div>
+          <h3>Build & Deliver</h3>
+          <p>Construction execution with supervision, coordination, and final turnover.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="start">
+    <div class="wrap">
+      <div class="form-wrap">
+        <div class="form-grid">
+          <div>
+            <div class="eyebrow">Start Your Project</div>
+            <h2 style="font-size:clamp(28px,4vw,42px);margin:16px 0 12px">Send the details and get a proposal.</h2>
+            <p class="muted" style="line-height:1.8;max-width:700px">
+              This form can send clients directly to Messenger for now. Later, this can be upgraded into an automated form with email notifications, CRM capture, or WhatsApp flow.
+            </p>
+          </div>
+
+          <form id="leadForm">
+            <div style="display:grid;gap:12px">
+              <input class="field" name="projectType" placeholder="Project type" required>
+              <input class="field" name="lotSize" placeholder="Lot size / floor area">
+              <input class="field" name="locationBudget" placeholder="Location / target budget">
+              <textarea class="field" name="description" placeholder="Project description"></textarea>
+              <button class="btn btn-primary" type="submit" style="width:100%">Submit via Messenger</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">ANCI Construction Services</div>
+  </footer>
+
+  <script>
+    // Replace this with your real Messenger link
+    const messengerLink = "https://m.me/YOUR_PAGE_HERE";
+
+    function openMessenger(prefill = "") {
+      if (prefill && messengerLink.includes("YOUR_PAGE_HERE")) {
+        alert("Replace https://m.me/YOUR_PAGE_HERE with your real Facebook Page messenger link first.");
+        return;
+      }
+      if (prefill) {
+        const finalUrl = messengerLink + "?ref=" + encodeURIComponent(prefill);
+        window.location.href = finalUrl;
+      } else {
+        window.location.href = messengerLink;
+      }
+    }
+
+    document.getElementById("topInquireBtn").addEventListener("click", function(e){
+      e.preventDefault();
+      openMessenger();
+    });
+
+    document.getElementById("proposalBtn").addEventListener("click", function(e){
+      e.preventDefault();
+      openMessenger();
+    });
+
+    document.getElementById("leadForm").addEventListener("submit", function(e){
+      e.preventDefault();
+      const data = new FormData(e.target);
+      const msg = [
+        "New inquiry from website:",
+        "Project type: " + (data.get("projectType") || ""),
+        "Lot size / floor area: " + (data.get("lotSize") || ""),
+        "Location / target budget: " + (data.get("locationBudget") || ""),
+        "Project description: " + (data.get("description") || "")
+      ].join(" | ");
+      openMessenger(msg);
+    });
+  </script>
+</body>
+</html>
